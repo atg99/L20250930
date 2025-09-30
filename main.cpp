@@ -1,34 +1,35 @@
 #include <iostream>
+//#include <vector>
 
 using namespace std;
 
-int GetNPOT(int Num);
-
 int main()
 {
-	int NPOTs[3];
-	int XOR = 0;
-	for (int i = 0; i < 3; i++)
+	//vector<int> NPOTs;
+	long long XOR = 0;
+	
+	for (int i = 0; i < 262144; i++)
 	{
 		int Num;
 		cin >> Num;
-		XOR = XOR ^ GetNPOT(Num);
+		if (1 > Num || Num >= 100000000000000000)
+		{
+			break;
+		}
+
+		for (int i = 1; i <= 100; i++)
+		{
+
+			if ((1 << i) >= Num)
+			{
+				cout << (1 << i) << endl;
+				XOR = XOR ^ (1 << i);
+				break;
+			}
+		}
+		
 	}
 	
 	cout << XOR;
-	return XOR;
-}
-
-int GetNPOT(int Num)
-{
-	for (int i = 1; i <= 100; i++)
-	{
-		int pow2 = pow(2, i);
-		if ((pow2) >= Num)
-		{
-			cout << pow2 << endl;
-			return pow2;
-		}
-	}
 	return 0;
 }
