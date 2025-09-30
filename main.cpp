@@ -1,29 +1,30 @@
 #include <iostream>
-//#include <vector>
 
 using namespace std;
 
 int main()
 {
-	//vector<int> NPOTs;
 	long long XOR = 0;
-	
-	for (int i = 0; i < 262144; i++)
+	int N;
+	cin >> N;
+	for (int i = 0; i < N; i++)
 	{
-		int Num;
+		unsigned long long int Num;
+		unsigned long long int MaxNum = pow(2, 63);
+		cout << MaxNum;
 		cin >> Num;
-		if (1 > Num || Num >= 100000000000000000)
+		if (1 > Num || Num >= MaxNum)
 		{
 			break;
 		}
 
-		for (int i = 1; i <= 100; i++)
+		for (int i = 1; i <= 63; i++)
 		{
-
-			if ((1 << i) >= Num)
+			unsigned long long int pow2 = pow(2, i);
+			if (pow2 >= Num)
 			{
-				cout << (1 << i) << endl;
-				XOR = XOR ^ (1 << i);
+				cout << pow2 << endl;
+				XOR = XOR ^ pow2;
 				break;
 			}
 		}
